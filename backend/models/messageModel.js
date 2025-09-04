@@ -1,4 +1,3 @@
-// backend/models/messageModel.js
 
 const mongoose = require('mongoose');
 
@@ -6,7 +5,7 @@ const messageSchema = mongoose.Schema(
   {
     senderId: { type: String, required: true },
     senderName: { type: String, required: true },
-    receiverId: { type: String, required: true }, // <-- ADD THIS LINE
+    receiverId: { type: String, required: true }, 
     text: { type: String, required: true },
   },
   {

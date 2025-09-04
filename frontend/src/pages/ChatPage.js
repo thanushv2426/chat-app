@@ -9,14 +9,12 @@ const ChatPage = () => {
   const navigate = useNavigate();
   const socketRef = useRef();
 
-  // State Management
   const [userInfo, setUserInfo] = useState(null);
   const [users, setUsers] = useState([]);
   const [selectedUser, setSelectedUser] = useState(null);
   const [messages, setMessages] = useState([]);
-  const [searchTerm, setSearchTerm] = useState(''); // New state for search
+  const [searchTerm, setSearchTerm] = useState('');
 
-  // 1. Authentication and User Info Setup
   useEffect(() => {
     const storedUserInfo = localStorage.getItem('userInfo');
     if (!storedUserInfo) {
@@ -26,7 +24,6 @@ const ChatPage = () => {
     }
   }, [navigate]);
 
-  // 2. Socket Connection and User List Fetching
   useEffect(() => {
     if (userInfo) {
       socketRef.current = io('http://localhost:5000');
@@ -50,13 +47,15 @@ const ChatPage = () => {
     }
   }, [userInfo]);
 
-  // 3. Fetch Chat History when a user is selected
   useEffect(() => {
     if (selectedUser && userInfo) {
       const fetchMessages = async () => {
         try {
           const config = { headers: { Authorization: `Bearer ${userInfo.token}` } };
-          const { data } = await axios.get(`http://localhost:5000/api/messages/${selectedUser._id}`, config);
+          const { data } = await axios.get(
+            `http://localhost:5000/api/messages/${selectedUser._id}`,
+            config
+          );
           setMessages(data);
         } catch (error) {
           console.error('Failed to fetch chat history', error);
@@ -78,47 +77,54 @@ const ChatPage = () => {
     }
   };
   
+  const handleDeleteChat = async () => {
+    
+    if (window.confirm(`Are you sure you want to delete your chat history with ${selectedUser.name}? This cannot be undone.`)) {
+      try {
+        const config = {
+          headers: { Authorization: `Bearer ${userInfo.token}` },
+        };
+        
+        await axios.delete(
+          `http://localhost:5000/api/messages/${selectedUser._id}`,
+          config
+        );
+        
+        setMessages([]);
+      } catch (error) {
+        console.error('Failed to delete chat history', error);
+        alert('Could not delete chat history. Please try again.');
+      }
+    }
+  };
   const handleLogout = () => {
     localStorage.removeItem('userInfo');
     navigate('/login');
   };
 
-  // Filter users based on the search term
   const filteredUsers = users.filter(user =>
     user.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
-
-  const currentChatMessages = messages.filter(
-    (msg) =>
-      (msg.senderId === userInfo?._id && msg.receiverId === selectedUser?._id) ||
-      (msg.senderId === selectedUser?._id && msg.receiverId === userInfo?._id)
-  );
-
-  if (!userInfo) return null;
 
   return (
     <div className="chat-dashboard">
       <div className="sidebar">
         <div className="sidebar-header">
-          <h3>Welcome, {userInfo.name}</h3>
+          <h3>Welcome, {userInfo?.name}</h3>
           <button className="logout-button" onClick={handleLogout}>Logout</button>
         </div>
-        {/* --- NEW SEARCH BAR --- */}
         <div className="search-container">
           <input
             type="text"
-            placeholder="Search or start a new chat"
+            placeholder="Search for a user..."
             className="search-input"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        {/* Pass the filtered list to the UserList component */}
         <UserList users={filteredUsers} selectedUser={selectedUser} onSelectUser={setSelectedUser} />
         <div className="add-user-container">
-          <Link to="/register" className="add-user-button" title="Add New User">
-            +
-          </Link>
+          <Link to="/register" className="add-user-button">+</Link>
         </div>
       </div>
       <div className="chat-area">
@@ -127,11 +133,12 @@ const ChatPage = () => {
             user={{ info: userInfo }}
             selectedUser={selectedUser}
             onSendMessage={handleSendMessage}
-            messages={currentChatMessages}
+            messages={messages} 
+            onDeleteChat={handleDeleteChat} 
           />
         ) : (
           <div className="chat-placeholder">
-            <h2>Select a user to start chatting</h2>
+            <h2>Lets chat</h2>
           </div>
         )}
       </div>

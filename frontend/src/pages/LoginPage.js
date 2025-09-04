@@ -29,7 +29,7 @@ const LoginPage = () => {
 
   return (
     <div className="container">
-      <h2>Login to Your Account</h2>
+      <h2>LOGIN</h2>
       <form onSubmit={handleSubmit}>
         <div>
           <label>Email:</label>

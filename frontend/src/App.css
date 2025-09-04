@@ -1,4 +1,4 @@
-/* Main App Layout */
+
 .App {
   text-align: center;
   display: flex;
@@ -6,12 +6,11 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background-color: #f0f2f5; 
+  background-color: #637983; 
 }
 
-/* Container for Login/Register Forms */
 .container {
-  background: #ffffff;
+  background: #000000;
   padding: 40px;
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -21,11 +20,10 @@
 }
 
 .container h1, .container h2 {
-  color: #1c1e21;
+  color: #ffffff;
   margin-bottom: 24px;
 }
 
-/* Form Styles */
 form {
   display: flex;
   flex-direction: column;
@@ -40,7 +38,7 @@ form label {
   font-weight: 500;
   margin-bottom: 8px;
   display: block;
-  color: #606770;
+  color: #edf5ff;
 }
 
 form input {
@@ -70,10 +68,6 @@ form button {
   transition: background-color 0.2s;
 }
 
-form button:hover {
-  background-color: #0056b3;
-}
-
 .error-message {
   color: #dc3545;
   background-color: #f8d7da;
@@ -99,7 +93,6 @@ form button:hover {
   text-decoration: underline;
 }
 
-/* Chat Page Layout */
 .chat-dashboard {
   display: flex;
   width: 95vw;
@@ -253,24 +246,19 @@ form button:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   background-color: #28a745;
   color: white;
-  font-size: 32px;
+  font-size: 22px;
   font-weight: 300;
   line-height: 50px;
-  border-radius: 50%;
+  border-radius: 30%;
   border: none;
   cursor: pointer;
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transition: background-color 0.2s, transform 0.2s;
-}
-
-.add-user-button:hover {
-  background-color: #218838;
-  transform: scale(1.05) rotate(90deg);
 }
 
 .chat-area {
@@ -304,14 +292,31 @@ form button:hover {
   overflow: hidden;
 }
 
-.chat-window-container .chat-header {
+.chat-header {
   padding: 20px;
   border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.chat-window-container .chat-header h2 {
+.chat-header h2 {
   margin: 0;
   font-size: 18px;
+}
+
+.delete-chat-button {
+  background: none;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+  color: #d31818;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .messages-area {
@@ -341,37 +346,35 @@ form button:hover {
   margin: 0 auto;
 }
 
-/* --- UPDATED MESSAGE FORM STYLES --- */
 .message-form {
-  display: flex;
+  flex-direction: row; 
   align-items: center;
   padding: 15px 20px;
   border-top: 1px solid #e9ecef;
-  gap: 15px; /* Add a gap between the input and the send button */
+  gap: 15px;
 }
 
-.message-input-container {
+.message-input-wrapper {
   position: relative;
-  flex-grow: 1;
   display: flex;
   align-items: center;
+  flex-grow: 1;
 }
 
-.message-input-container input {
+.message-input-wrapper input {
   width: 100%;
-  padding: 12px 80px 12px 20px;
-  border: 1px solid #dddfe2;
+  padding: 12px 85px 12px 20px;
+  border: none;
   border-radius: 25px;
   font-size: 16px;
   box-sizing: border-box;
   background-color: #f0f2f5;
   outline: none;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition: background-color 0.2s;
 }
 
-.message-input-container input:focus {
-  border-color: #007bff;
-  background-color: #ffffff;
+.message-input-wrapper input:focus {
+  background-color: #e9ecef;
 }
 
 .input-actions {
@@ -386,15 +389,13 @@ form button:hover {
 .action-button {
   background: none;
   border: none;
-  font-size: 22px;
   cursor: pointer;
   padding: 0;
   color: #6c757d;
-  transition: transform 0.2s;
-}
-
-.action-button:hover {
-  transform: scale(1.1);
+  transition: transform 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .send-button {
@@ -403,18 +404,17 @@ form button:hover {
   justify-content: center;
   width: 45px;
   height: 45px;
-  background-color: #007bff;
+  background-color: #043162;
   color: white;
-  font-size: 24px;
   border: none;
-  border-radius: 50%;
+  border-radius: 20%;
   cursor: pointer;
   transition: background-color 0.2s;
-  flex-shrink: 0; 
+  flex-shrink: 0;
 }
 
-.send-button:hover {
-  background-color: #0056b3;
+.send-button svg {
+  transform: translateX(1px);
 }
 
 .emoji-picker-container {
@@ -451,7 +451,7 @@ form button:hover {
 }
 
 .message.sent {
-  background-color: #007bff;
+  background-color: #4335a4;
   color: white;
   align-self: flex-end;
   border-bottom-right-radius: 4px;
