@@ -52,7 +52,7 @@ form input {
 
 form input:focus {
   outline: none;
-  border-color: #007bff;
+  border-color: #6C1DD1;
   box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
 }
 
@@ -60,7 +60,7 @@ form button {
   padding: 12px;
   border: none;
   border-radius: 8px;
-  background-color: #007bff;
+  background-color: #6C1DD1;
   color: white;
   font-size: 16px;
   font-weight: 600;
@@ -84,7 +84,7 @@ form button {
 }
 
 .form-link a {
-  color: #007bff;
+  color: #6C1DD1;
   text-decoration: none;
   font-weight: 500;
 }
@@ -164,7 +164,7 @@ form button {
 }
 
 .search-input:focus {
-  border-color: #007bff;
+  border-color: #6C1DD1;
   background-color: #ffffff;
 }
 
@@ -206,9 +206,9 @@ form button {
 }
 
 .user-list-item.active {
-  background-color: #007bff;
+  background-color: #6C1DD1;
   color: white;
-  border-color: #007bff;
+  border-color: #6C1DD1;
 }
 
 .user-avatar {
@@ -228,7 +228,7 @@ form button {
 
 .user-list-item.active .user-avatar {
   background-color: #fff;
-  color: #007bff;
+  color: #6C1DD1;
 }
 
 .user-name {
@@ -404,7 +404,7 @@ form button {
   justify-content: center;
   width: 45px;
   height: 45px;
-  background-color: #043162;
+  background-color: #6C1DD1;
   color: white;
   border: none;
   border-radius: 20%;
@@ -451,7 +451,7 @@ form button {
 }
 
 .message.sent {
-  background-color: #4335a4;
+  background-color: #6C1DD1;
   color: white;
   align-self: flex-end;
   border-bottom-right-radius: 4px;
